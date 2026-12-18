@@ -1,11 +1,12 @@
+// Your web app's Firebase configuration
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://PASTE_YOUR_DB_URL.asia-southeast1.firebasedatabase.app",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyBO5r7ioCPUXa_0gnVTlmMv5HMT7DuB2hA",
+  authDomain: "yash-portfolio-4bc5a.firebaseapp.com",
+  databaseURL: "https://yash-portfolio-4bc5a-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "yash-portfolio-4bc5a",
+  storageBucket: "yash-portfolio-4bc5a.firebasestorage.app",
+  messagingSenderId: "416635976389",
+  appId: "1:416635976389:web:116847fbb587eae962ceac"
 };
 
 export function isFirebaseConfigured() {
