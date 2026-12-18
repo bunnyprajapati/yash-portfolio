@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Prajapati — Portfolio</title>
+  <meta name="description" content="Official portfolio of Yash Prajapati, Founder of Klyntra Technologies — Cloud POS systems, interactive web motion, and Figma brand systems from Anand, Gujarat." />
+
+  <!-- Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5.1 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Step 2 ma style.css banavisu -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="intro-active">
+
+  <!-- Top scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== 1. MINIMAL STICKY HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container">
+      <a href="#home" class="nav-brand">YASH PRAJAPATI</a>
+
+      <ul class="nav-links">
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#timeline" class="nav-link">2026</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button type="button" class="nav-replay" id="navReplayBtn" aria-label="Replay intro animation" title="Replay Intro">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Replay</span>
+        </button>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Fullscreen Menu -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#work" class="drawer-link"><span>01</span> Live Display</a>
+    <a href="#about" class="drawer-link"><span>02</span> About &amp; Stack</a>
+    <a href="#timeline" class="drawer-link"><span>03</span> Journey (2026)</a>
+    <a href="#contact" class="drawer-link"><span>04</span> Contact</a>
+  </div>
+
+  <main>
+
+    <!-- ==================== 2. STARLIGHT MORPH INTRO + MOOD-SHIFT HERO ==================== -->
+    <section id="home" class="hero-stage" data-mood="pos">
+      <!-- Atmospheric mood glow & giant subtle word behind portrait -->
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-bg-word" id="heroBgWord" aria-hidden="true">SYSTEMS</div>
+
+      <!-- Full-bleed Starlight particle swirl & portrait formation canvas -->
+      <canvas id="starIntroCanvas" class="star-intro-canvas" aria-hidden="true"></canvas>
+
+      <!-- Main Hero Content Layer -->
+      <div class="container hero-inner">
+
+        <!-- Left / Center Morph Wordmark + Mood Switcher -->
+        <div class="hero-copy">
+          <p class="hero-eyebrow" id="heroEyebrow">
+            <span class="status-dot"></span>
+            <span>Yash Prajapati · Founder, Klyntra Technologies</span>
+          </p>
+
+          <!-- Morphs smoothly: YASH -> PORTFOLIO -->
+          <h1 id="morphWord" class="morph-word" data-from="YASH" data-to="PORTFOLIO" aria-label="Yash Prajapati Portfolio">YASH</h1>
+
+          <p id="morphRole" class="morph-role">Cloud POS &amp; Full-Stack Builder</p>
+
+          <!-- 3 Sleek Mood-Shift Pills (Changes hero atmosphere, rim-light & backdrop word) -->
+          <div class="mood-switcher" id="moodSwitcher" role="group" aria-label="Role mood switcher">
+            <button type="button" class="mood-pill active" data-mood="pos" data-role="Cloud POS &amp; Full-Stack Builder" data-word="SYSTEMS">
+              <span class="mood-dot"></span>
+              <span>Cloud POS Builder</span>
+            </button>
+            <button type="button" class="mood-pill" data-mood="code" data-role="Creative Coder &amp; Motion Builder" data-word="MOTION">
+              <span class="mood-dot"></span>
+              <span>Creative Coder</span>
+            </button>
+            <button type="button" class="mood-pill" data-mood="brand" data-role="Figma Brand &amp; UI Designer" data-word="IDENTITY">
+              <span class="mood-dot"></span>
+              <span>Brand Designer</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn-stage-primary">
+              <span>Explore Live Stage</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <button type="button" class="btn-stage-ghost" id="heroReplayBtn" title="Replay intro for recording">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Replay Intro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean Borderless Cutout Portrait (Transparent remove.bg PNG with rim-light) -->
+        <div class="hero-portrait-wrap">
+          <div class="portrait-rim" aria-hidden="true"></div>
+          <img
+            src="assets/profile.png"
+            data-fallback="assets/profile.png"
+            alt="Yash Prajapati"
+            class="hero-portrait"
+            id="heroPortrait"
+          />
+          <div class="portrait-fallback" id="portraitFallback" aria-hidden="true">YP</div>
+        </div>
+
+      </div>
+
+      <!-- Subtle bottom bar inside hero -->
+      <div class="container hero-bottom-bar">
+        <span class="hero-location">Anand, Gujarat</span>
+        <a href="#work" class="scroll-cue" aria-label="Scroll to live work">
+          <span class="scroll-line"></span>
+          <span>Scroll</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PINNED LIVE DISPLAY WORK SECTION (PEARL ALABASTER) ==================== -->
+    <section id="work" class="work-stage" data-active-project="dineplus">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">01 · LIVE DISPLAY</span>
+          <h2 class="section-title">Three worlds,<br />One live stage<span>.</span></h2>
+          <p class="section-lead">Select or scroll through each project — test the live build right inside the display.</p>
+        </div>
+
+        <div class="live-split">
+
+          <!-- Left Column: Stacked Interactive Project Titles -->
+          <div class="stage-selector" role="tablist" aria-label="Featured projects">
+
+            <button type="button" class="stage-item active" role="tab" aria-selected="true" data-stage="dineplus">
+              <div class="si-top">
+                <span class="si-num">01</span>
+                <span class="si-cat">LIVE SAAS · KLYNTRA</span>
+              </div>
+              <h3 class="si-title">DinePlus POS</h3>
+              <p class="si-desc">Zero-hardware Cloud POS &amp; QR ordering OS built for cafes and food stalls — live bell chime, KOT flow, WhatsApp e-invoices &amp; profit reports.</p>
+              <div class="si-tags">
+                <span>Vanilla JS</span><span>Firebase RTDB</span><span>PWA</span>
+              </div>
+              <span class="si-progress" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="stage-item" role="tab" aria-selected="false" data-stage="starlight">
+              <div class="si-top">
+                <span class="si-num">02</span>
+                <span class="si-cat">CREATIVE CODING · 60FPS</span>
+              </div>
+              <h3 class="si-title">Starlight Engine</h3>
+              <p class="si-desc">Interactive HTML5 Canvas physics engine turning transparent portraits into twinkling cosmic particles with cursor repulsion &amp; live photo upload.</p>
+              <div class="si-tags">
+                <span>Canvas 2D</span><span>Physics</span><span>ImageData</span>
+              </div>
+              <span class="si-progress" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="stage-item" role="tab" aria-selected="false" data-stage="figma">
+              <div class="si-top">
+                <span class="si-num">03</span>
+                <span class="si-cat">BRAND SYSTEM · FIGMA</span>
+              </div>
+              <h3 class="si-title">Dine+ Identity</h3>
+              <p class="si-desc">Custom wordmark typography, cafe-meets-software visual identity, color systems, and digital menu layouts crafted in Figma.</p>
+              <div class="si-tags">
+                <span>Figma</span><span>Wordmarks</span><span>UI Systems</span>
+              </div>
+              <span class="si-progress" aria-hidden="true"></span>
+            </button>
+
+          </div>
+
+          <!-- Right Column: Sticky Hardware Glass Display -->
+          <div class="display-sticky">
+            <div class="hardware-display">
+
+              <!-- Shared Display Top Chrome -->
+              <div class="display-chrome">
+                <div class="dc-left">
+                  <span class="dc-index" id="displayIndex">01 / 03</span>
+                  <span class="dc-name" id="displayName">DinePlus POS</span>
+                </div>
+                <button type="button" class="dc-case-btn" id="openActiveCaseBtn">
+                  <span>Case Study</span>
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+
+              <!-- Pane 1: DinePlus POS Live KOT & Order Bell -->
+              <div class="display-pane pane-dineplus is-active" id="pane-dineplus" role="tabpanel">
+                <div class="kot-terminal" id="kotTerminal">
+                  <div class="kot-head">
+                    <div>
+                      <span class="kot-num" id="kotOrderId">#104</span>
+                      <span class="kot-table">TABLE 01 · QR ORDER</span>
+                    </div>
+                    <span class="kot-badge" id="kotStatusBadge">PLACED</span>
+                  </div>
+
+                  <ul class="kot-items">
+                    <li><span>Classic Cold Coffee ×2</span><span>₹220</span></li>
+                    <li><span>Peri-Peri Fries ×1</span><span>₹120</span></li>
+                  </ul>
+
+                  <div class="kot-total">
+                    <span>TOTAL (UPI)</span>
+                    <strong>₹340</strong>
+                  </div>
+
+                  <div class="bell-wave" id="bellWave" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+
+                  <div class="kot-controls">
+                    <button type="button" class="btn-bell" id="ringBellBtn">
+                      <i class="fa-solid fa-bell"></i>
+                      <span>Ring Order Bell</span>
+                    </button>
+                    <button type="button" class="btn-kot-step" id="cycleOrderBtn">
+                      <span>Next Status</span>
+                      <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pane-footer">
+                  <a href="https://bunnyprajapati.github.io/dineplus-pos/" target="_blank" rel="noopener" class="pf-link">
+                    <span>Live Demo</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="https://github.com/bunnyprajapati/dineplus-pos" target="_blank" rel="noopener" class="pf-link">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Source</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Pane 2: Starlight Engine Live Canvas -->
+              <div class="display-pane pane-starlight" id="pane-starlight" role="tabpanel">
+                <div class="star-sandbox">
+                  <canvas id="stageStarCanvas" class="stage-star-canvas" aria-label="Interactive starlight particle playground"></canvas>
+                  <div class="sandbox-hud">MOVE CURSOR OR UPLOAD PHOTO</div>
+                </div>
+
+                <div class="pane-controls">
+                  <div class="chip-switch">
+                    <button type="button" class="ctrl-chip active" data-star-mode="starry">Starry</button>
+                    <button type="button" class="ctrl-chip" data-star-mode="matrix">Matrix</button>
+                    <button type="button" class="ctrl-chip" id="stageBurstBtn">
+                      <i class="fa-solid fa-rotate-right"></i> Burst
+                    </button>
+                  </div>
+                  <label for="stagePhotoInput" class="ctrl-upload">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Test Photo</span>
+                  </label>
+                  <input type="file" id="stagePhotoInput" accept="image/*" hidden />
+                </div>
+              </div>
+
+              <!-- Pane 3: Dine+ Identity Figma Brand Lab -->
+              <div class="display-pane pane-figma" id="pane-figma" role="tabpanel">
+                <div class="brand-lab" id="brandLabStage" data-active-theme="sapphire" data-active-style="solid">
+                  <div class="brand-preview-box" id="brandPreviewBox">
+                    <div class="bp-wordmark">DINE<span>+</span> POS</div>
+                    <div class="bp-sub">SMART CAFE OPERATING SYSTEM</div>
+                  </div>
+
+                  <div class="brand-controls">
+                    <div class="swatch-group" role="group" aria-label="Brand color switcher">
+                      <button type="button" class="swatch active" data-theme="sapphire" style="background:#3B82F6" aria-label="Sapphire"></button>
+                      <button type="button" class="swatch" data-theme="copper" style="background:#E58A3C" aria-label="Copper"></button>
+                      <button type="button" class="swatch" data-theme="jade" style="background:#2BB68A" aria-label="Jade"></button>
+                      <button type="button" class="swatch" data-theme="ivory" style="background:#F4F3EF" aria-label="Monochrome"></button>
+                    </div>
+                    <div class="chip-switch">
+                      <button type="button" class="ctrl-chip active" data-brand-style="solid">Bold</button>
+                      <button type="button" class="ctrl-chip" data-brand-style="outline">Outline</button>
+                      <button type="button" class="ctrl-chip" data-brand-style="mono">Mono</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT, METRICS & CORE STACK (PEARL ALABASTER) ==================== -->
+    <section id="about" class="about-stage">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-lead reveal">
+            <span class="kicker">02 · ABOUT</span>
+            <h2 class="section-title">Real kitchen rush,<br />calm software<span>.</span></h2>
+          </div>
+
+          <div class="about-copy reveal">
+            <p>
+              I'm <strong>Yash Prajapati</strong>, Founder of <strong>Klyntra Technologies</strong> based in Anand, Gujarat.
+              Working hands-on inside a busy main kitchen at <strong>Rutu Icecream</strong> taught me how fast orders, KOT tickets, and stock actually move under pressure.
+            </p>
+            <p>
+              That ground-level speed pushed me to build <strong>DinePlus POS</strong> — a zero-hardware cloud billing &amp; QR ordering system that runs smoothly on any phone or laptop, paired with clean <strong>Figma</strong> brand systems and responsive front-end motion.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Key Metrics -->
+        <div class="metrics-row reveal">
+          <div class="metric-item">
+            <div class="counter-value" data-target="100" data-suffix="%">0%</div>
+            <strong>Zero-Hardware Cloud POS</strong>
+            <span>Runs straight on existing phones &amp; laptops.</span>
+          </div>
+          <div class="metric-item">
+            <div class="counter-value" data-target="450" data-suffix="+">0+</div>
+            <strong>Orders &amp; KOTs Handled</strong>
+            <span>Real shop speed translated into POS UX.</span>
+          </div>
+          <div class="metric-item">
+            <div class="counter-value" data-target="3" data-suffix="">0</div>
+            <strong>Live Flagship Builds</strong>
+            <span>Playable demos across SaaS, Canvas &amp; Brand.</span>
+          </div>
+        </div>
+
+        <!-- Compact Toolbox / Stack Ledger -->
+        <div class="stack-strip reveal">
+          <div class="stack-col">
+            <span class="sc-label"><i class="fa-solid fa-code"></i> Frontend &amp; Motion</span>
+            <p>HTML5 · CSS3 Grid · JavaScript (ES6+) · Canvas 2D</p>
+          </div>
+          <div class="stack-col">
+            <span class="sc-label"><i class="fa-solid fa-bolt"></i> Cloud &amp; POS</span>
+            <p>Firebase RTDB · PWA · Web Audio API · GitHub Pages</p>
+          </div>
+          <div class="stack-col">
+            <span class="sc-label"><i class="fa-brands fa-figma"></i> Brand &amp; Design</span>
+            <p>Figma · Wordmarks · UI Systems · Digital Menus</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. STICKY 2026 TIMELINE (MIDNIGHT INK) ==================== -->
+    <section id="timeline" class="timeline-stage">
+      <div class="container timeline-grid">
+        <div class="year-col reveal">
+          <span class="kicker kicker-dark">03 · TIMELINE</span>
+          <p class="year-sub">Built in the real world.</p>
+          <div class="sticky-year">2026</div>
+        </div>
+
+        <div class="timeline-list">
+          <article class="tl-item reveal">
+            <span class="tl-date">2026 — PRESENT</span>
+            <h3>Founder &amp; Builder — Klyntra Technologies</h3>
+            <p>
+              Shipping DinePlus POS (multi-tenant cloud SaaS for cafes and food stalls), custom animated ordering websites, and cohesive Figma brand systems with full client ownership.
+            </p>
+          </article>
+
+          <article class="tl-item reveal">
+            <span class="tl-date">MAY 2026 — PRESENT</span>
+            <h3>Main Kitchen &amp; KOT Operations — Rutu Icecream, Anand</h3>
+            <p>
+              Coordinating fast-paced KOT order flow and 450+ order rushes alongside a four-person kitchen team — hands-on operational clarity shaping every POS screen I design.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT CTA (MIDNIGHT INK) ==================== -->
+    <section id="contact" class="contact-stage">
+      <div class="container contact-grid">
+        <div class="contact-left reveal">
+          <span class="kicker kicker-dark">04 · CONTACT</span>
+          <h2 class="contact-title">Got a project?<br />Let's build it <span>together.</span></h2>
+          <p class="contact-desc">
+            Need a custom animated website, a dedicated Cloud POS with zero server hassle, or crisp Figma branding? Drop a message straight to my WhatsApp.
+          </p>
+
+          <div class="contact-list">
+            <button type="button" class="contact-row copy-btn" data-copy="+919737903340">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>+91 97379 03340</span>
+              <small><i class="fa-solid fa-copy"></i> Copy</small>
+            </button>
+            <a href="https://github.com/bunnyprajapati" target="_blank" rel="noopener" class="contact-row">
+              <i class="fa-brands fa-github"></i>
+              <span>github.com/bunnyprajapati</span>
+              <small>Open ↗</small>
+            </a>
+            <a href="https://instagram.com/_bunny.2571_" target="_blank" rel="noopener" class="contact-row">
+              <i class="fa-brands fa-instagram"></i>
+              <span>@_bunny.2571_</span>
+              <small>Open ↗</small>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <div class="field">
+            <label for="inqName">Your Name / Brand</label>
+            <input type="text" id="inqName" placeholder="e.g. Your Name or Cafe Name" required />
+          </div>
+
+          <div class="field">
+            <label for="inqService">What do you need?</label>
+            <select id="inqService">
+              <option value="DinePlus Cloud POS System">DinePlus Cloud POS System</option>
+              <option value="Animated Storefront Website">Animated Storefront Website</option>
+              <option value="Figma Logo &amp; Brand Identity">Figma Logo &amp; Brand Identity</option>
+              <option value="Interactive Web / Canvas FX">Interactive Web / Canvas FX</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="inqMsg">Project Details</label>
+            <textarea id="inqMsg" rows="3" placeholder="Tell me briefly about your idea, timeline, or budget..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Send Directly on WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 7. OVERSIZED FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-giant">YASH PRAJAPATI</div>
+      <div class="footer-bar">
+        <span>© 2026 Yash Prajapati · <strong>Klyntra Technologies</strong> · Anand, GJ</span>
+        <span class="footer-clock">IST: <strong id="clockText">--:--</strong></span>
+        <span class="footer-clock">Visits: <strong id="liveVisitCount">—</strong> · Bell Rings: <strong id="liveBellCount">—</strong></span>
+        <div class="footer-links">
+          <a href="https://github.com/bunnyprajapati" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://instagram.com/_bunny.2571_" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://bunnyprajapati.github.io/dineplus-pos/" target="_blank" rel="noopener">DinePlus POS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. SLIDE-UP CASE STUDY DRAWER ==================== -->
+  <div class="case-drawer" id="caseDrawer" aria-hidden="true">
+    <div class="case-backdrop" id="caseBackdrop"></div>
+    <div class="case-sheet" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+      <div class="case-handle" aria-hidden="true"></div>
+      <button type="button" class="case-close" id="closeCaseBtn" aria-label="Close case study">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="case-kicker" id="caseKicker">PROJECT</span>
+      <h2 id="caseTitle">Project Title</h2>
+      <p id="caseSummary"></p>
+      <div class="case-block">
+        <h4>Key Highlights</h4>
+        <ul id="caseHighlights"></ul>
+      </div>
+      <div class="case-block">
+        <h4>Stack &amp; Tools</h4>
+        <div class="case-tags" id="caseTags"></div>
+      </div>
+      <div class="case-actions" id="caseActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast & Back-to-Top -->
+  <div class="toast" id="toast"></div>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+  <script type="module" src="backend.js"></script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Yash Prajapati Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --purple: #6b587c;
+      --purple-rgb: 107, 88, 124;
+      --purple-light: #c3b0d6;
+      --charcoal: #2c2830;
+      --gold: #f3bf4c;
+      --gold-rgb: 243, 191, 76;
+      --bg: #17141b;
+      --bg-card: #241f29;
+      --bg-input: #131017;
+      --text: #f7f5fa;
+      --soft: rgba(240, 236, 246, 0.78);
+      --muted: rgba(214, 206, 226, 0.56);
+      --line: rgba(246, 244, 249, 0.12);
+      --danger: #f87171;
+      --ok: #34d399;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 10%, rgba(var(--purple-rgb), 0.24) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 40% at 10% 90%, rgba(var(--gold-rgb), 0.08) 0%, transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+
+    .hidden { display: none !important; }
+
+    /* ---------- Setup Warning ---------- */
+    .setup-banner {
+      max-width: 560px;
+      margin: 48px auto 0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(var(--gold-rgb), 0.5);
+      background: rgba(var(--gold-rgb), 0.12);
+      color: #ffe8b0;
+      font-size: 0.88rem;
+    }
+
+    /* ---------- Login View ---------- */
+    .login-wrap {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--charcoal);
+      border: 1px solid rgba(195, 176, 214, 0.28);
+      border-radius: 22px;
+      padding: 34px 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 10px;
+    }
+
+    .login-card h1 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .login-card h1 span { color: var(--gold); }
+    .login-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 24px; }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 7px;
+    }
+
+    .input-wrap { position: relative; }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus { border-color: var(--gold); }
+
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .pw-toggle:hover { color: var(--gold); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold);
+      color: #17141b;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover { background: var(--purple); color: #fff; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .error-msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.12);
+      color: #fecaca;
+      font-size: 0.82rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    /* ---------- Dashboard View ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(23, 20, 27, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .brand span { color: var(--gold); }
+    .brand small {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--purple-light);
+      margin-left: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(195, 176, 214, 0.35);
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 22px 60px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .kpi-card.gold .kpi-val { color: var(--gold); }
+    .kpi-card.purple .kpi-val { color: var(--purple-light); }
+
+    /* Stat Control Bar */
+    .stat-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--charcoal);
+      border: 1px solid rgba(195, 176, 214, 0.22);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .stat-control-info strong { display: block; font-size: 0.92rem; }
+    .stat-control-info span { font-size: 0.78rem; color: var(--muted); }
+
+    .stat-form { display: flex; align-items: center; gap: 10px; }
+    .stat-form input {
+      width: 110px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .stat-form input:focus { border-color: var(--gold); }
+
+    .btn-sm-gold {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold);
+      color: #17141b;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm-gold:hover { background: var(--purple); color: #fff; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--gold);
+      color: #17141b;
+      border-color: var(--gold);
+    }
+
+    .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .search-box {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--gold); }
+
+    /* Inquiries List */
+    .lead-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .lead-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .lead-card:hover { border-color: rgba(195, 176, 214, 0.35); }
+
+    .lead-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .lead-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; }
+    .lead-service {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--purple-light);
+      margin-top: 3px;
+    }
+
+    .lead-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lead-time { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status-new {
+      background: rgba(var(--gold-rgb), 0.16);
+      color: var(--gold);
+      border-color: rgba(var(--gold-rgb), 0.45);
+    }
+
+    .status-replied {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .status-archived {
+      background: rgba(246, 244, 249, 0.08);
+      color: var(--muted);
+      border-color: var(--line);
+    }
+
+    .lead-msg {
+      font-size: 0.92rem;
+      color: var(--soft);
+      white-space: pre-wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(19, 16, 23, 0.55);
+      border: 1px solid rgba(246, 244, 249, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .lead-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .status-select {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .status-select option { background: var(--charcoal); }
+
+    .btn-del {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.08);
+      color: #fca5a5;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-del:hover { background: rgba(248, 113, 113, 0.2); }
+
+    .empty-state {
+      text-align: center;
+      padding: 54px 20px;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      background: var(--gold);
+      color: #17141b;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-card { padding: 15px; }
+      .kpi-val { font-size: 1.65rem; }
+      .search-box { width: 100%; }
+      .toolbar-right { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="setupBanner" class="setup-banner hidden">
+    <strong>Firebase config missing:</strong> Pehla <code>firebase-config.js</code> ma taru real Firebase config paste kar ane RTDB Rules ma tari Admin UID muk.
+  </div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <span class="kicker">Private Dashboard</span>
+      <h1>Yash Prajapati<span>.</span></h1>
+      <p class="login-sub">Sign in with your Firebase Admin account to manage portfolio inquiries and live stats.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" placeholder="you@example.com" required autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="adminPassword" placeholder="••••••••" required autocomplete="current-password" />
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="loginBtn">
+          <i class="fa-solid fa-lock"></i>
+          <span>Sign In</span>
+        </button>
+
+        <div id="loginError" class="error-msg hidden"></div>
+      </form>
+
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Back to Portfolio</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <div id="dashboardView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          YASH PRAJAPATI<span>.</span><small>ADMIN</small>
+        </div>
+        <div class="top-actions">
+          <a href="index.html" class="btn-ghost">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>View Site</span>
+          </a>
+          <button type="button" class="btn-ghost" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <div id="dbErrorBanner" class="error-msg hidden" style="margin-bottom:18px;"></div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Leads</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-label">New Inquiries</div>
+          <div class="kpi-val" id="kpiNew">0</div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-label">Site Visits</div>
+          <div class="kpi-val" id="kpiVisits">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Order Bell Rings</div>
+          <div class="kpi-val" id="kpiBells">0</div>
+        </div>
+      </section>
+
+      <!-- Live 450+ Counter Control -->
+      <section class="stat-control">
+        <div class="stat-control-info">
+          <strong>Live Orders &amp; KOTs Counter (450+)</strong>
+          <span>Update the public metric on your portfolio without editing HTML.</span>
+        </div>
+        <form id="kotsForm" class="stat-form">
+          <input type="number" id="kotsInput" min="0" step="1" placeholder="450" required />
+          <button type="submit" class="btn-sm-gold">Update</button>
+        </form>
+      </section>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="filter-pills" role="tablist">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="new">New</button>
+          <button type="button" class="filter-pill" data-filter="replied">Replied</button>
+          <button type="button" class="filter-pill" data-filter="archived">Archived</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input type="search" id="searchInput" class="search-box" placeholder="Search name, service, message..." />
+          <button type="button" class="btn-ghost" id="exportCsvBtn">
+            <i class="fa-solid fa-download"></i>
+            <span>CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inquiries List -->
+      <section id="leadList" class="lead-list">
+        <div class="empty-state">Loading inquiries...</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="adminToast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      update,
+      remove,
+      set
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
+
+    const setupBanner = document.getElementById("setupBanner");
+    const loginView = document.getElementById("loginView");
+    const dashboardView = document.getElementById("dashboardView");
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginError = document.getElementById("loginError");
+    const dbErrorBanner = document.getElementById("dbErrorBanner");
+    const pwToggle = document.getElementById("pwToggle");
+    const pwInput = document.getElementById("adminPassword");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const leadList = document.getElementById("leadList");
+    const searchInput = document.getElementById("searchInput");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const kotsForm = document.getElementById("kotsForm");
+    const kotsInput = document.getElementById("kotsInput");
+    const toastEl = document.getElementById("adminToast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatIst(ts) {
+      if (!ts) return "Just now";
+      return new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      }).format(new Date(ts));
+    }
+
+    function csvCell(val) {
+      let s = String(val ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    pwToggle.addEventListener("click", () => {
+      const showing = pwInput.type === "text";
+      pwInput.type = showing ? "password" : "text";
+      pwToggle.innerHTML = showing
+        ? '<i class="fa-solid fa-eye"></i>'
+        : '<i class="fa-solid fa-eye-slash"></i>';
+    });
+
+    if (!isFirebaseConfigured()) {
+      setupBanner.classList.remove("hidden");
+      loginBtn.disabled = true;
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getDatabase(app);
+
+      let allLeads = [];
+      let activeFilter = "all";
+      let unsubInquiries = null;
+      let unsubStats = null;
+
+      function detachListeners() {
+        if (unsubInquiries) { unsubInquiries(); unsubInquiries = null; }
+        if (unsubStats) { unsubStats(); unsubStats = null; }
+      }
+
+      function renderLeads() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = allLeads.filter((item) => {
+          const matchStatus = activeFilter === "all" || item.status === activeFilter;
+          const matchQuery =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.service.toLowerCase().includes(q) ||
+            item.message.toLowerCase().includes(q);
+          return matchStatus && matchQuery;
+        });
+
+        document.getElementById("kpiTotal").textContent = allLeads.length.toLocaleString("en-IN");
+        document.getElementById("kpiNew").textContent = allLeads
+          .filter((x) => x.status === "new")
+          .length.toLocaleString("en-IN");
+
+        if (!filtered.length) {
+          leadList.innerHTML = '<div class="empty-state">No matching inquiries found.</div>';
+          return;
+        }
+
+        leadList.innerHTML = filtered
+          .map((item) => {
+            const safeStatus = ["new", "replied", "archived"].includes(item.status)
+              ? item.status
+              : "new";
+            return `
+              <article class="lead-card" data-id="${escapeHtml(item.id)}">
+                <div class="lead-top">
+                  <div>
+                    <div class="lead-name">${escapeHtml(item.name)}</div>
+                    <div class="lead-service">${escapeHtml(item.service)}</div>
+                  </div>
+                  <div class="lead-meta">
+                    <span class="lead-time">${escapeHtml(formatIst(item.createdAt))}</span>
+                    <span class="status-badge status-${safeStatus}">${safeStatus}</span>
+                  </div>
+                </div>
+                <div class="lead-msg">${escapeHtml(item.message)}</div>
+                <div class="lead-actions">
+                  <div class="action-group">
+                    <select class="status-select" data-action="status" aria-label="Change inquiry status">
+                      <option value="new" ${safeStatus === "new" ? "selected" : ""}>New</option>
+                      <option value="replied" ${safeStatus === "replied" ? "selected" : ""}>Replied</option>
+                      <option value="archived" ${safeStatus === "archived" ? "selected" : ""}>Archived</option>
+                    </select>
+                    <button type="button" class="btn-ghost" data-action="copy">
+                      <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                  </div>
+                  <button type="button" class="btn-del" data-action="delete">
+                    <i class="fa-solid fa-trash"></i> Delete
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function attachListeners() {
+        detachListeners();
+        dbErrorBanner.classList.add("hidden");
+
+        unsubInquiries = onValue(
+          ref(db, "portfolio/inquiries"),
+          (snap) => {
+            const raw = snap.val() || {};
+            allLeads = Object.entries(raw)
+              .map(([id, val]) => ({
+                id,
+                name: String(val?.name || ""),
+                service: String(val?.service || ""),
+                message: String(val?.message || ""),
+                status: String(val?.status || "new"),
+                createdAt: Number(val?.createdAt || 0)
+              }))
+              .sort((a, b) => b.createdAt - a.createdAt);
+            renderLeads();
+          },
+          (err) => {
+            dbErrorBanner.textContent =
+              `Access denied (${err.code || "permission_denied"}). Check that this account's UID matches your Firebase RTDB Rules.`;
+            dbErrorBanner.classList.remove("hidden");
+            leadList.innerHTML = '<div class="empty-state">Unable to load inquiries.</div>';
+          }
+        );
+
+        unsubStats = onValue(ref(db, "portfolio/stats"), (snap) => {
+          const stats = snap.val() || {};
+          document.getElementById("kpiVisits").textContent = Number(stats.visits || 0).toLocaleString("en-IN");
+          document.getElementById("kpiBells").textContent = Number(stats.bellRings || 0).toLocaleString("en-IN");
+          if (document.activeElement !== kotsInput) {
+            kotsInput.value = Number.isFinite(Number(stats.kotsHandled)) ? stats.kotsHandled : 450;
+          }
+        });
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          loginView.classList.add("hidden");
+          dashboardView.classList.remove("hidden");
+          attachListeners();
+        } else {
+          detachListeners();
+          allLeads = [];
+          dashboardView.classList.add("hidden");
+          loginView.classList.remove("hidden");
+        }
+      });
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.classList.add("hidden");
+        loginBtn.disabled = true;
+
+        try {
+          await signInWithEmailAndPassword(
+            auth,
+            document.getElementById("adminEmail").value.trim(),
+            pwInput.value
+          );
+          pwInput.value = "";
+        } catch (err) {
+          loginError.textContent =
+            err.code === "auth/invalid-credential"
+              ? "Invalid email or password."
+              : "Login failed: " + (err.message || err.code);
+          loginError.classList.remove("hidden");
+        } finally {
+          loginBtn.disabled = false;
+        }
+      });
+
+      logoutBtn.addEventListener("click", async () => {
+        detachListeners();
+        await signOut(auth);
+        showToast("Signed out");
+      });
+
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          activeFilter = pill.dataset.filter || "all";
+          renderLeads();
+        });
+      });
+
+      searchInput.addEventListener("input", renderLeads);
+
+      leadList.addEventListener("change", async (e) => {
+        const select = e.target.closest('select[data-action="status"]');
+        if (!select) return;
+        const card = select.closest(".lead-card");
+        const id = card?.dataset.id;
+        if (!id) return;
+
+        try {
+          await update(ref(db, `portfolio/inquiries/${id}`), { status: select.value });
+          showToast(`Marked as ${select.value}`);
+        } catch {
+          showToast("Status update failed");
+        }
+      });
+
+      leadList.addEventListener("click", async (e) => {
+        const copyBtn = e.target.closest('button[data-action="copy"]');
+        if (copyBtn) {
+          const id = copyBtn.closest(".lead-card")?.dataset.id;
+          const item = allLeads.find((x) => x.id === id);
+          if (!item) return;
+          const text = `${item.name} | ${item.service}\n${item.message}`;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast("Lead details copied");
+          } catch {
+            showToast("Copy blocked by browser");
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('button[data-action="delete"]');
+        if (delBtn) {
+          const id = delBtn.closest(".lead-card")?.dataset.id;
+          if (!id) return;
+          if (!confirm("Delete this inquiry permanently?")) return;
+          try {
+            await remove(ref(db, `portfolio/inquiries/${id}`));
+            showToast("Inquiry deleted");
+          } catch {
+            showToast("Delete failed");
+          }
+        }
+      });
+
+      kotsForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const val = Math.floor(Number(kotsInput.value));
+        if (!Number.isFinite(val) || val < 0) {
+          showToast("Enter a valid number");
+          return;
+        }
+        try {
+          await set(ref(db, "portfolio/stats/kotsHandled"), val);
+          showToast(`Counter updated to ${val}+`);
+        } catch {
+          showToast("Update failed");
+        }
+      });
+
+      exportCsvBtn.addEventListener("click", () => {
+        if (!allLeads.length) {
+          showToast("No inquiries to export");
+          return;
+        }
+        const rows = [
+          ["Name", "Service", "Message", "Status", "Submitted (IST)"].map(csvCell).join(","),
+          ...allLeads.map((x) =>
+            [x.name, x.service, x.message, x.status, formatIst(x.createdAt)].map(csvCell).join(",")
+          )
+        ].join("\n");
+
+        const blob = new Blob([rows], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "yash-portfolio-leads.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV exported");
+      });
+    }
+  </script>
+</body>
+</html>
