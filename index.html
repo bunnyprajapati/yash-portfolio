@@ -257,25 +257,27 @@
 
               <!-- Pane 2: Starlight Engine Live Canvas -->
               <div class="display-pane pane-starlight" id="pane-starlight" role="tabpanel">
-                <div class="star-sandbox">
-                  <canvas id="stageStarCanvas" class="stage-star-canvas" aria-label="Interactive starlight particle playground"></canvas>
-                  <div class="sandbox-hud">MOVE CURSOR OR UPLOAD PHOTO</div>
-                </div>
+               <div class="star-sandbox" style="min-height: 400px;">
+              <iframe
+                src="https://bunnyprajapati.github.io/starlight-studio/?embed=1&demo=1"
+                title="Starlight Studio — Live Portrait Particle Lab"
+                loading="lazy"
+                allow="clipboard-write"
+                style="width: 100%; height: 400px; border: 0; display: block; background: #030305;"
+              ></iframe>
+              <div class="sandbox-hud">LIVE · STARLIGHT STUDIO</div>
+            </div>
 
-                <div class="pane-controls">
-                  <div class="chip-switch">
-                    <button type="button" class="ctrl-chip active" data-star-mode="starry">Starry</button>
-                    <button type="button" class="ctrl-chip" data-star-mode="matrix">Matrix</button>
-                    <button type="button" class="ctrl-chip" id="stageBurstBtn">
-                      <i class="fa-solid fa-rotate-right"></i> Burst
-                    </button>
-                  </div>
-                  <label for="stagePhotoInput" class="ctrl-upload">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>Test Photo</span>
-                  </label>
-                  <input type="file" id="stagePhotoInput" accept="image/*" hidden />
-                </div>
+            <div class="pane-footer">
+              <a
+                href="https://bunnyprajapati.github.io/starlight-studio/"
+                target="_blank"
+                rel="noopener"
+                class="pf-link"
+              >
+                Open Full Studio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
               </div>
 
               <!-- Pane 3: Dine+ Identity Figma Brand Lab -->
