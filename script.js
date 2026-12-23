@@ -403,4 +403,77 @@ $('stage').addEventListener('click', () => {
   if (Math.abs(target - p) < 0.00005) p = target;
   render();
   requestAnimationFrame(loop);
+
+  /* --- MOBILE HAMBURGER MENU & SIDE-TOGGLE PILL --- */
+const mobMenuBtn = document.getElementById('mobMenuBtn');
+const mobDrawer = document.getElementById('mobDrawer');
+const mobReplayBtn = document.getElementById('mobReplayBtn');
+
+function setMobMenu(open) {
+  if (!mobMenuBtn || !mobDrawer) return;
+  mobMenuBtn.classList.toggle('open', open);
+  mobDrawer.classList.toggle('open', open);
+  mobDrawer.setAttribute('aria-hidden', String(!open));
+}
+
+if (mobMenuBtn && mobDrawer) {
+  mobMenuBtn.addEventListener('click', () => {
+    setMobMenu(!mobDrawer.classList.contains('open'));
+  });
+}
+
+const mobTabs = document.querySelectorAll('#mobDrawer a.exp-tab');
+mobTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    mobTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    setMobMenu(false);
+  });
+});
+
+if (mobReplayBtn) {
+  mobReplayBtn.addEventListener('click', () => {
+    setMobMenu(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    playWordIntro();
+  });
+}
+
+/* --- SCROLL-REACTIVE COLOR GLOW BEHIND "2026" --- */
+const timelineSec = document.getElementById('timeline');
+const yearGlow = document.getElementById('yearGlow');
+const bigYear = document.getElementById('bigYear');
+
+const YEAR_COLORS = [
+  [224, 122, 56],   // Copper (#e07a38)
+  [168, 85, 247],   // Purple (#a855f7)
+  [59, 130, 246],   // Blue (#3b82f6)
+  [52, 211, 153]    // Emerald (#34d399)
+];
+
+function lerpColor(t) {
+  const scaled = Math.max(0, Math.min(1, t)) * (YEAR_COLORS.length - 1);
+  const i = Math.min(YEAR_COLORS.length - 2, Math.floor(scaled));
+  const f = scaled - i;
+  const c1 = YEAR_COLORS[i], c2 = YEAR_COLORS[i + 1];
+  const r = Math.round(c1[0] + (c2[0] - c1[0]) * f);
+  const g = Math.round(c1[1] + (c2[1] - c1[1]) * f);
+  const b = Math.round(c1[2] + (c2[2] - c1[2]) * f);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function updateYearGlow() {
+  if (!timelineSec || !yearGlow || !bigYear) return;
+  const rect = timelineSec.getBoundingClientRect();
+  const total = Math.max(1, rect.height + window.innerHeight * 0.4);
+  const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.85 - rect.top) / total));
+  const col = lerpColor(progress);
+
+  yearGlow.style.setProperty('--yr-color', col);
+  bigYear.style.setProperty('--yr-color', col);
+  yearGlow.style.transform = `translate3d(${Math.sin(progress * Math.PI) * 28}px, ${(progress - 0.5) * 32}px, 0) scale(${0.92 + progress * 0.16})`;
+}
+
+window.addEventListener('scroll', updateYearGlow, { passive: true });
+updateYearGlow();
 })();

@@ -422,7 +422,39 @@ body.light-hero .hero-bot { border-top-color: rgba(26, 24, 21, 0.12); color: var
    ===================================================================== */
 .section { padding: 108px 4vw; border-top: 1px solid var(--line); background: var(--bg-2); }
 .tl-grid, .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 52px; align-items: start; }
-.year-sticky { position: sticky; top: 108px; }
+/* =====================================================================
+   SCROLL-REACTIVE GLOW BEHIND "2026"
+   ===================================================================== */
+.year-sticky {
+  position: sticky;
+  top: 108px;
+  isolation: isolate;
+}
+
+.year-glow {
+  position: absolute;
+  left: -18%;
+  top: 18%;
+  width: min(440px, 95vw);
+  height: min(440px, 95vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--yr-color, #e07a38) 0%, transparent 68%);
+  opacity: 0.34;
+  filter: blur(58px);
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform, background;
+  transition: opacity 0.4s ease;
+}
+
+.big-year {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #f4f1ea 32%, var(--yr-color, #e07a38) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .tl-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
 .tl-heading { font-family: var(--font-head); font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 10px; }
 .big-year { font-family: var(--font-head); font-size: clamp(4.8rem, 11vw, 9.2rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.045em; color: var(--ink); }
@@ -463,4 +495,87 @@ footer.site-footer { border-top: 1px solid var(--line); padding: 34px 4vw 28px; 
   .hero-actions { justify-content: center; }
   .portrait-col { height: min(42svh, 340px); }
   .year-sticky { position: relative; top: 0; margin-bottom: 32px; }
+}
+
+/* =====================================================================
+   MOBILE HAMBURGER + SIDE-TOGGLE ICON PILL
+   ===================================================================== */
+.mob-menu-btn,
+.mob-drawer {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .exp-nav-wrap { display: none !important; }
+
+  .mob-menu-btn {
+    display: flex !important;
+    position: fixed;
+    top: 18px;
+    left: 16px;
+    z-index: 350;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 241, 234, 0.16);
+    background: rgba(16, 16, 19, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  body.light-hero .mob-menu-btn {
+    background: rgba(244, 241, 234, 0.94);
+    border-color: rgba(26, 24, 21, 0.14);
+  }
+  .mob-menu-btn span {
+    width: 16px;
+    height: 1.6px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.25s var(--ease);
+  }
+  body.light-hero .mob-menu-btn span { background: var(--cream-ink); }
+  .mob-menu-btn.open span:first-child { transform: translateY(3.3px) rotate(45deg); }
+  .mob-menu-btn.open span:last-child  { transform: translateY(-3.3px) rotate(-45deg); }
+
+  .mob-drawer {
+    display: flex !important;
+    position: fixed;
+    top: 18px;
+    left: 66px;
+    z-index: 340;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100vw - 82px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(16, 16, 19, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(244, 241, 234, 0.16);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-14px) scale(0.92);
+    transform-origin: left center;
+    transition: opacity 0.25s var(--ease), transform 0.28s var(--ease);
+  }
+  .mob-drawer::-webkit-scrollbar { display: none; }
+  body.light-hero .mob-drawer {
+    background: rgba(244, 241, 234, 0.94);
+    border-color: rgba(26, 24, 21, 0.14);
+  }
+  .mob-drawer.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+  }
 }

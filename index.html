@@ -40,6 +40,24 @@
     </div>
   </nav>
 
+  <!-- MOBILE HAMBURGER BUTTON (Only shows on phone) -->
+<button type="button" class="mob-menu-btn" id="mobMenuBtn" aria-label="Open menu">
+  <span></span>
+  <span></span>
+</button>
+
+<!-- MOBILE MENU DRAWER (Same icon + active-label style as desktop) -->
+<div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+  <a href="#home" class="exp-tab active"><i class="fa-solid fa-house"></i><span class="tab-lbl">Home</span></a>
+  <a href="#track" class="exp-tab"><i class="fa-solid fa-layer-group"></i><span class="tab-lbl">Work</span></a>
+  <a href="#timeline" class="exp-tab"><i class="fa-solid fa-clock-rotate-left"></i><span class="tab-lbl">Story</span></a>
+  <a href="https://github.com/bunnyprajapati" target="_blank" rel="noopener" class="exp-tab"><i class="fa-brands fa-github"></i><span class="tab-lbl">GitHub</span></a>
+  <a href="#contact" class="exp-tab"><i class="fa-solid fa-paper-plane"></i><span class="tab-lbl">Contact</span></a>
+  <button type="button" class="exp-tab exp-btn" id="mobReplayBtn" title="Replay intro">
+    <i class="fa-solid fa-rotate-right"></i><span class="tab-lbl">Replay</span>
+  </button>
+</div>
+
   <!-- COPPER BEADED PULL-ROPE (DARK <-> WARM CREAM + BELL CHIME) -->
   <div class="rope-anchor" id="ropeAnchor" title="Pull to switch theme & ring bell">
     <div class="rope-mount"></div>
@@ -123,11 +141,12 @@
   <section class="section" id="timeline">
     <div class="tl-grid">
       <div class="year-sticky">
-        <div class="tl-tag">• My story</div>
-        <h2 class="tl-heading">Let's go back in time.</h2>
-        <div class="big-year">2026</div>
-        <div class="tl-meta">May 2026 — Now · 02 / 02</div>
-      </div>
+  <div class="year-glow" id="yearGlow" aria-hidden="true"></div>
+  <div class="tl-tag">• My story</div>
+  <h2 class="tl-heading">Let's go back in time.</h2>
+  <div class="big-year" id="bigYear">2026</div>
+  <div class="tl-meta">May 2026 — Now · 02 / 02</div>
+</div>
 
       <div class="tl-list">
         <article class="tl-item">
